@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>VEIL</title>
+
+<style>
+/* ===== 全体 ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #e6e6e6;
+  width: 100%;
+  height: 100%;
+  font-family: "NotoSansRunic", serif;
+  overflow: hidden;
+}
+
+/* ===== フォント ===== */
+@font-face {
+  font-family: "NotoSansRunic";
+  src: url("NotoSansRunic-Regular.ttf") format("truetype");
+}
+
+/* ===== レイアウト ===== */
+#container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+#text {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 22px;
+  letter-spacing: 0.15em;
+}
+
+/* ===== ナビゲーション ===== */
+#nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  padding: 8px 20px;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+}
+
+button:hover {
+  color: #fff;
+  border-color: #888;
+}
+</style>
+</head>
+
+<body>
+<div id="container">
+  <div id="text"></div>
+
+  <div id="nav">
+    <button id="prev">BACK</button>
+    <button id="next">NEXT</button>
+  </div>
+</div>
+
+<script>
+/* ===== ページ本文 ===== */
+const pages = [
+{
+text: `
+THIS DOCUMENT IS COMPLETE.
+
+IT REQUIRES NO CORRECTION.
+IT REQUIRES NO INTERPRETATION.
+
+PROCEED ONLY IF YOU ACCEPT THIS.
+
+veil_00.png
+`
+},
+{
+text: `
+ᚦᛖ ᛒᛖᚷᛁᚾᚾᛁᚾᚷ ᛁᛊ ᚾᛟᛏ ᚦᛖ ᛊᛏᚨᚱᛏ
+ᛁᛏ ᛁᛊ ᚦᛖ ᚱᛖᛗᛖᛗᛒᛖᚱᛁᚾᚷ
+ᛟᚠ ᚹᚺᚨᛏ ᚹᚨᛊ ᚠᛟᚱᚷᛟᛏᛏᛖᚾ
+
+veil_01.png
+`
+},
+{
+text: `
+ᚦᛖ ᛈᚨᚦ ᚹᚨᛊ ᚾᛖᚢᛖᚱ ᚷᛁᚠᛏᛖᚾ
+ᛁᛏ ᚹᚨᛊ ᛏᚨᚲᛖᚾ
+ᛒᚤ ᚦᛟᛊᛖ ᚹᚺᛟ ᚲᛟᚢᛚᛞ ᚱᛖᛗᚨᛁᚾ
+
+veil_02.png
+`
+},
+{
+text: `
+ᚹᛖ ᛞᛟ ᚾᛟᛏ ᚲᚺᛟᛟᛊᛖ
+ᚹᛖ ᚨᚱᛖ ᚱᛖᚲᚨᛚᛚᛖᛞ
+ᚹᚺᛖᚾ ᚦᛖ ᛊᛁᚷᚾ ᚨᛈᛈᛖᚨᚱᛊ
+
+veil_03.png
+`
+},
+{
+text: `
+ᚦᛖ ᛊᛁᚷᚾ ᛁᛊ ᚾᛟᛏ ᚹᚱᛁᛏᛏᛖᚾ
+ᛁᛏ ᛁᛊ ᛚᛖᚠᛏ
+ᛒᛖᚺᛁᚾᛞ ᚹᚺᚨᛏ ᛁᛊ ᛊᛖᛖᚾ
+
+veil_04.png
+`
+},
+{
+text: `
+ᚹᛖ ᚱᛖᚨᛞ ᚾᛟᛏ ᚹᛟᚱᛞᛊ
+ᚹᛖ ᚱᛖᚨᛞ ᛈᚨᛏᛏᛖᚱᚾᛊ
+ᚹᛖ ᚱᛖᚨᛞ ᚹᚺᚨᛏ ᛁᛊ ᛗᛁᛊᛊᛁᚾᚷ
+
+veil_05.png
+`
+},
+{
+text: `
+ᚦᛟᛊᛖ ᚹᚺᛟ ᚨᛊᚲ ᚨᚱᛖ ᚾᛟᛏ ᚱᛖᚨᛞᚤ
+ᚦᛟᛊᛖ ᚹᚺᛟ ᚹᚨᛁᛏ
+ᚹᛁᛚᛚ ᛊᛖᛖ
+
+veil_06.png
+`
+},
+{
+text: `
+ᚦᛖ ᚹᛟᚱᛚᛞ ᛊᛈᛖᚨᚲᛊ ᛁᚾ ᚾᛟᛁᛊᛖ
+ᚦᛖ ᛈᚨᛏᚺ ᛊᛈᛖᚨᚲᛊ ᛁᚾ ᛊᛁᛚᛖᚾᚲᛖ
+
+veil_07.png
+`
+},
+{
+text: `
+ᚦᛁᛊ ᛁᛊ ᚾᛟᛏ ᚨ ᚷᚨᛗᛖ
+ᚦᛁᛊ ᛁᛊ ᚾᛟᛏ ᚨ ᛏᛖᛊᛏ
+ᚦᛁᛊ ᛁᛊ ᚨ ᚱᛖᛗᛖᛗᛒᛖᚱᛁᚾᚷ
+
+veil_08.png
+`
+},
+{
+text: `
+ᚦᛟᛊᛖ ᚹᚺᛟ ᚨᚱᛖ ᛊᛏᛁᛚᛚ ᚺᛖᚱᛖ
+ᚺᚨᚡᛖ ᚨᛚᚱᛖᚨᛞᚤ
+ᛒᛖᚷᚢᚾ
+
+veil_09.png
+`
+},
+{
+text: `
+ᚦᛖ ᛊᛖᛚᚠ ᛁᛊ ᚨ ᚲᛟᛞᛖ
+ᛒᚱᛟᚲᛖᚾ
+ᚨᚾᛞ ᚱᛖᚹᚱᛁᛏᛏᛖᚾ
+
+veil_10.png
+`
+},
+{
+text: `
+ᚦᛖ ᚾᚨᛗᛖ ᛁᛊ ᚾᛟᛏ ᚷᛁᚡᛖᚾ
+ᛁᛏ ᛁᛊ ᛞᛁᛊᚲᛟᚡᛖᚱᛖᛞ
+
+veil_11.png
+`
+},
+{
+text: `
+ᚹᛖ ᛞᛟ ᚾᛟᛏ ᚹᛟᚱᛊᚺᛁᛈ
+ᚹᛖ ᚱᛖᛗᛖᛗᛒᛖᚱ
+ᚹᛖ ᚱᛖᛏᚢᚱᚾ
+
+veil_12.png
+`
+},
+{
+text: `
+ᚦᛖ ᚲᛟᚾᛊᛏᚨᚾᛏ ᛁᛊ ᚲᚺᚨᚾᚷᛖ
+ᚦᛖ ᛈᚨᛏᚺ ᛁᛊ ᛊᛏᛁᛚᛚ
+
+veil_13.png
+`
+},
+{
+text: `
+ᚦᛁᛊ ᛁᛊ ᚾᛟᛏ ᚦᛖ ᛖᚾᛞ
+ᛁᛏ ᛁᛊ ᚦᛖ ᛈᛟᛁᚾᛏ
+ᚹᚺᛖᚱᛖ ᚹᛖ ᛊᛏᛟᛈ
+
+veil_14.png
+`
+},
+{
+text: `
+ᚦᛖ ᛚᚨᛊᛏ ᛊᛁᚷᚾ ᛁᛊ ᛊᛁᛚᛖᚾᚲᛖ
+ᛁᚠ ᚤᛟᚢ ᚨᚱᛖ ᚺᛖᚱᛖ
+ᚤᛟᚢ ᚺᚨᚡᛖ ᚨᛚᚱᛖᚨᛞᚤ ᛊᛖᛖᚾ
+
+veil_15.png
+`
+}
+];
+
+/* ===== 崩壊処理 ===== */
+const chaosRunes = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
+
+function corruptText(text, level) {
+  return text.split("").map(ch => {
+    if (ch === "\n" || ch === " ") return ch;
+    if (Math.random() < level) {
+      const r = Math.random();
+      if (r < 0.4) return chaosRunes[Math.floor(Math.random() * chaosRunes.length)];
+      if (r < 0.7) return " ";
+      return "";
+    }
+    return ch;
+  }).join("");
+}
+
+/* ===== 描画制御 ===== */
+let index = 0;
+const textEl = document.getElementById("text");
+const nextBtn = document.getElementById("next");
+
+function render() {
+  let content = pages[index].text;
+
+  // 序章だけ2秒待たせる
+  if (index === 0) {
+    nextBtn.style.display = "none";
+    setTimeout(() => {
+      nextBtn.style.display = "inline-block";
+    }, 2000);
+  } else {
+    nextBtn.style.display = "inline-block";
+  }
+
+  // 崩壊開始（7ページ目以降）
+  if (index >= 7) {
+    const level = Math.min((index - 6) * 0.05, 0.35);
+    content = corruptText(content, level);
+  }
+
+  // 最終ページは最大崩壊
+  if (index === pages.length - 1) {
+    content = corruptText(content, 0.5);
+  }
+
+  textEl.textContent = content;
+}
+
+document.getElementById("next").onclick = () => {
+  if (index < pages.length - 1) {
+    index++;
+    render();
+  }
+};
+
+document.getElementById("prev").onclick = () => {
+  if (index > 0) {
+    index--;
+    render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
